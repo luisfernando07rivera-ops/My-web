@@ -1,0 +1,284 @@
+body {
+margin: 0;
+font-family: small-caps 100%/200% serif;;
+color: #1e293b;
+scroll-behavior: smooth;
+background-color: #e0f2fe;
+}
+
+/* Fondo animado con ondas */
+.fondo-animado {
+position: fixed;
+top: 0; left: 0; right: 0; bottom: 0;
+overflow: hidden;
+z-index: -1;
+background: linear-gradient(180deg, #fff8e7 0%, #f5f5dc 100%);
+}
+
+.onda {
+position: absolute;
+width: 200%;
+height: 200px;
+bottom: 0;
+left: -50%;
+background: rgba(210, 180, 140, 0.25);
+border-radius: 100%;
+animation: moverOndas 8s infinite ease-in-out alternate;
+}
+
+.onda:nth-child(2) {
+animation-delay: 2s;
+background: rgba(210, 180, 140, 0.2);
+}
+.onda:nth-child(3) {
+animation-delay: 4s;
+background: rgba(210, 180, 140, 0.2);
+}
+
+@keyframes moverOndas {
+from { transform: translateY(0); }
+to { transform: translateY(-30px); }
+}
+
+/* Secciones */
+section {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.8s ease;
+}
+section.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+header {
+background: #2D4F37;
+color: white;
+text-align: center;
+padding: 1rem;
+position: sticky;
+top: 0;
+z-index: 10;
+backdrop-filter: blur(8px);
+}
+
+nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 10px;
+padding: 0;
+margin: 10px 0 0;
+}
+
+nav a {
+color: white;
+text-decoration: none;
+padding: 8px 14px;
+border-radius: 8px;
+font-weight: 600;
+transition: background 0.3s;
+}
+nav a:hover {
+background: rgba(255, 255, 255, 0.25);
+}
+
+.intro, .seccion {
+background: rgba(255, 255, 255, 0.9);
+margin: 2rem auto;
+border-radius: 12px;
+max-width: 1000px;
+padding: 2.5rem;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.alterna {
+background: rgba(255, 255, 255, 0.9);
+}
+
+.contenido-flex {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 2rem;
+}
+
+.contenido-flex img {
+width: 100%;
+max-width: 380px;
+border-radius: 12px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+h2, h3 {
+color: #382525;
+}
+
+ul {
+margin-left: 1.5rem;
+}
+
+.boton {
+display: inline-block;
+background: #382525;
+color: white;
+padding: 10px 22px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: bold;
+transition: 0.3s;
+}
+.boton:hover {
+background: #382525;
+transform: scale(1.05);
+}
+
+#volverArriba {
+position: fixed;
+bottom: 25px;
+right: 25px;
+width: 45px;
+height: 45px;
+border-radius: 50%;
+background: #382525;
+color: white;
+border: none;
+display: none;
+cursor: pointer;
+font-size: 20px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+transition: 0.3s;
+}
+#volverArriba:hover {
+background: #382525;
+}
+
+.equipo {
+background: #2D4F37;
+text-align: center;
+color: white;
+padding: 3rem 1rem;
+}
+
+.tarjetas {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 15px;
+}
+
+.miembro {
+background: #382525;
+padding: 15px 25px;
+border-radius: 12px;
+box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+font-weight: 600;
+transition: all 0.3s;
+}
+.miembro:hover {
+transform: translateY(-5px);
+background: #dbeafe;
+}
+
+footer {
+background: #2D4F37;
+color: white;
+text-align: center;
+padding: 1rem;
+margin-top: 2rem;
+}
+
+#inicio .imagen{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+#inicio .imagen img {
+width: 100%; /* Ocupa todo el ancho del contenedor */
+max-width: 450px; /* Ajusta este valor al tamaño que quieras */
+height: auto; /* Mantiene proporción */
+border-radius: 12px; /* Bordes redondeados */
+box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Sombra opcional */
+}
+
+audio {
+width: 80%;
+max-width: 400px;
+border-radius: 10px;
+background-color: #382525; /* beige suave */
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+padding: 10px;
+display: block;
+margin: 20px auto;
+}
+
+.imagen-folleto {
+display: block;
+margin: 20px auto;
+  width: auto;
+max-width: 90%;
+height: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+border: 2px solid #f5b971; /* combina con la tarjeta */
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.imagen-triptico:hover{
+  transform: scale(1.04);
+}
+
+
+.imagenes-triptico {
+display: flex;
+justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+gap: 20px;
+margin-top: 20px;
+}
+
+.imagenes-triptico img {
+width: 40%;
+max-width: 350px;
+border-radius: 10px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+transition: transform 0.3s ease;
+}
+
+.imagenes-triptico img:hover {
+transform: scale(1.05);
+}
+
+.imagen-triptico {
+display: block;
+margin: 20px auto;
+max-width: 90%;
+height: auto;
+border: 2px solid #f5b971; /* combina con la tarjeta */
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.video-contenedor {
+position: relative;
+padding-bottom: 56.25%; /* relación 16:9 */
+height: 0;
+overflow: hidden;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+margin-top: 20px;
+}
+
+.video-contenedor iframe {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border: none;
+}
